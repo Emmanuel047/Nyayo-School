@@ -1,0 +1,188 @@
+/* Student Dashboard Specific Styles */
+
+/* Welcome Section */
+.welcome-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.welcome-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.welcome-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.welcome-section h2 {
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.welcome-section p {
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+/* Student-specific card icons */
+.card-icon.student-card {
+    background: #3498db;
+}
+
+.card-icon.class-card {
+    background: #f39c12;
+}
+
+.card-icon.subject-card {
+    background: #e74c3c;
+}
+
+.card-icon.performance-card {
+    background: #2ecc71;
+}
+
+/* Stat Icons */
+.stat-icon {
+    font-size: 1.8rem;
+}
+
+.best-subject-icon {
+    color: #27ae60;
+}
+
+.improvement-icon {
+    color: #e74c3c;
+}
+
+.exams-icon {
+    color: #3498db;
+}
+
+.attendance-icon {
+    color: #9b59b6;
+}
+
+/* Chart Loading */
+.chart-loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.loading-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+/* Table Loading */
+.table-loading {
+    text-align: center;
+    padding: 30px;
+    color: var(--gray);
+}
+
+/* Performance Bars */
+.performance-bar {
+    background: #e9ecef;
+    height: 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.performance-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+/* Subject Cards */
+.subject-card-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+    margin-bottom: 15px;
+}
+
+.subject-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.subject-name {
+    font-weight: bold;
+    color: var(--primary);
+    margin: 0;
+}
+
+.student-count {
+    background: var(--secondary);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.subject-info {
+    color: var(--gray);
+    margin-bottom: 10px;
+}
+
+/* Performance Grid */
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+/* Responsive Design for Student Dashboard */
+@media (max-width: 768px) {
+    .welcome-section {
+        padding: 20px;
+    }
+    
+    .welcome-icon {
+        font-size: 3rem;
+    }
+    
+    .welcome-section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .subject-card-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .student-count {
+        align-self: flex-start;
+    }
+    
+    .performance-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animation for loading states */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-cards .card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.dashboard-cards .card:nth-child(1) { animation-delay: 0.1s; }
+.dashboard-cards .card:nth-child(2) { animation-delay: 0.2s; }
+.dashboard-cards .card:nth-child(3) { animation-delay: 0.3s; }
+.dashboard-cards .card:nth-child(4) { animation-delay: 0.4s; }

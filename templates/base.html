@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyayo School Examination Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% if session.role == 'student' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+    {% elif session.role == 'teacher' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/teacher.css') }}">
+    {% endif %}
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Main Application -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div style="font-size: 2rem; margin-bottom: 10px;">🏫</div>
+                <h2>Nyayo School</h2>
+                <p>Examination Portal</p>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    {% if session.role == 'student' %}
+                    <!-- Student Menu -->
+                    <li class="nav-item {% if request.endpoint == 'student_dashboard_page' %}active{% endif %}">
+                        <a href="{{ url_for('student_dashboard_page') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-tachometer-alt" style="margin-right: 10px;"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item {% if request.endpoint == 'student_profile' %}active{% endif %}">
+                        <a href="{{ url_for('student_profile') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-user" style="margin-right: 10px;"></i>My Profile
+                        </a>
+                    </li>
+                    <li class="nav-item {% if request.endpoint == 'student_marks' %}active{% endif %}">
+                        <a href="{{ url_for('student_marks') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-chart-bar" style="margin-right: 10px;"></i>My Marks
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-calendar" style="margin-right: 10px;"></i>Timetable
+                        </a>
+                    </li>
+
+                    {% elif session.role == 'teacher' %}
+                    <!-- Teacher Menu -->
+                    <li class="nav-item {% if request.endpoint == 'teacher_dashboard_page' %}active{% endif %}">
+                        <a href="{{ url_for('teacher_dashboard_page') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-tachometer-alt" style="margin-right: 10px;"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item {% if request.endpoint == 'marks_page' %}active{% endif %}">
+                        <a href="{{ url_for('marks_page') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-edit" style="margin-right: 10px;"></i>Enter Marks
+                        </a>
+                    </li>
+                    <li class="nav-item {% if request.endpoint == 'reports_page' %}active{% endif %}">
+                        <a href="{{ url_for('reports_page') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-chart-bar" style="margin-right: 10px;"></i>Reports
+                        </a>
+                    </li>
+
+                    {% else %}
+                    <!-- Admin Menu -->
+                    <li class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                        <a href="{{ url_for('dashboard') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-tachometer-alt" style="margin-right: 10px;"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item {% if request.endpoint == 'students_page' %}active{% endif %}">
+                        <a href="{{ url_for('students_page') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-user-graduate" style="margin-right: 10px;"></i>Students
+                        </a>
+                    </li>
+                    <li class="nav-item {% if request.endpoint == 'teachers_page' %}active{% endif %}">
+                        <a href="{{ url_for('teachers_page') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-chalkboard-teacher" style="margin-right: 10px;"></i>Teachers
+                        </a>
+                    </li>
+                    <li class="nav-item {% if request.endpoint == 'classes_page' %}active{% endif %}">
+                        <a href="{{ url_for('classes_page') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-school" style="margin-right: 10px;"></i>Classes
+                        </a>
+                    </li>
+                    <li class="nav-item {% if request.endpoint == 'subjects_page' %}active{% endif %}">
+                        <a href="{{ url_for('subjects_page') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-book" style="margin-right: 10px;"></i>Subjects
+                        </a>
+                    </li>
+                    <li class="nav-item {% if request.endpoint == 'marks_page' %}active{% endif %}">
+                        <a href="{{ url_for('marks_page') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-edit" style="margin-right: 10px;"></i>Enter Marks
+                        </a>
+                    </li>
+                    <li class="nav-item {% if request.endpoint == 'reports_page' %}active{% endif %}">
+                        <a href="{{ url_for('reports_page') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-chart-bar" style="margin-right: 10px;"></i>Reports
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <!-- Logout (common to all) -->
+                    <li id="logout-btn">
+                        <a href="{{ url_for('logout') }}" style="color: inherit; text-decoration: none; display: flex; align-items: center;">
+                            <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 id="page-title">
+                    {% if session.role == 'student' %}
+                    <i class="fas fa-tachometer-alt" style="margin-right: 10px;"></i>Student Dashboard
+                    {% elif session.role == 'teacher' %}
+                    <i class="fas fa-tachometer-alt" style="margin-right: 10px;"></i>Teacher Dashboard
+                    {% else %}
+                    <i class="fas fa-tachometer-alt" style="margin-right: 10px;"></i>Admin Dashboard
+                    {% endif %}
+                </h1>
+                <div class="user-info">
+                    <div class="school-badge">
+                        <i class="fas fa-user"></i>
+                        {{ session.name }} ({{ session.role|title }})
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div id="content-area">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% if session.role == 'student' %}
+    <script src="{{ url_for('static', filename='js/student.js') }}"></script>
+    {% elif session.role == 'teacher' %}
+    <script src="{{ url_for('static', filename='js/teacher.js') }}"></script>
+    {% endif %}
+</body>
+</html>

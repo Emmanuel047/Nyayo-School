@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-view active">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+        <div class="welcome-content">
+            <div class="welcome-icon">👨‍🎓</div>
+            <h2>Welcome, {{ session.name }}!</h2>
+            <p>Nyayo School Student Portal - Track your academic progress</p>
+        </div>
+    </div>
+
+    <!-- Student Profile Card -->
+    <div class="dashboard-cards">
+        <div class="card">
+            <div class="card-header">
+                <h3 id="student-admission">Loading...</h3>
+                <div class="card-icon student-card">
+                    <i class="fas fa-id-card"></i>
+                </div>
+            </div>
+            <p>Admission Number</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3 id="student-class">Loading...</h3>
+                <div class="card-icon class-card">
+                    <i class="fas fa-school"></i>
+                </div>
+            </div>
+            <p>Class</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3 id="marks-count">0</h3>
+                <div class="card-icon subject-card">
+                    <i class="fas fa-book"></i>
+                </div>
+            </div>
+            <p>Subjects with Marks</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3 id="average-marks">0%</h3>
+                <div class="card-icon performance-card">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+            <p>Average Performance</p>
+        </div>
+    </div>
+
+    <!-- Academic Performance -->
+    <div class="chart-container">
+        <div class="chart-title">
+            <i class="fas fa-chart-bar" style="margin-right: 10px;"></i>
+            Academic Performance Summary
+        </div>
+        <div class="chart" id="performance-chart">
+            <div class="chart-loading">
+                <div class="loading-icon">📊</div>
+                <p>Loading your academic performance data...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Marks Table -->
+    <div class="table-container">
+        <h2>
+            <i class="fas fa-list" style="margin-right: 10px;"></i>
+            Detailed Marks Breakdown
+        </h2>
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="🔍 Search by subject or exam type...">
+            <button class="search-btn">
+                <i class="fas fa-search"></i> Search
+            </button>
+        </div>
+        <table id="marks-table">
+            <thead>
+                <tr>
+                    <th>📚 Subject</th>
+                    <th>📝 Exam Type</th>
+                    <th>📊 Marks</th>
+                    <th>🏆 Grade</th>
+                    <th>📅 Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="5" class="table-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading your marks...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="dashboard-cards">
+        <div class="card">
+            <div class="card-header">
+                <h3 id="best-subject">-</h3>
+                <div class="stat-icon best-subject-icon">🥇</div>
+            </div>
+            <p>Best Performing Subject</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3 id="needs-improvement">-</h3>
+                <div class="stat-icon improvement-icon">📈</div>
+            </div>
+            <p>Needs Improvement</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3 id="total-exams">0</h3>
+                <div class="stat-icon exams-icon">📋</div>
+            </div>
+            <p>Total Exams Taken</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3 id="attendance">-</h3>
+                <div class="stat-icon attendance-icon">✅</div>
+            </div>
+            <p>Overall Attendance</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

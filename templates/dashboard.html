@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-view active">
+    <!-- Features Grid -->
+    <div class="features-grid">
+        <div class="feature-item">
+            <span class="feature-icon">👨‍🎓</span>
+            <h3>Student Management</h3>
+            <p>Manage student records and information</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">👩‍🏫</span>
+            <h3>Teacher Portal</h3>
+            <p>Teacher management and assignments</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">📝</span>
+            <h3>Marks Entry</h3>
+            <p>Enter and manage student marks</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">📊</span>
+            <h3>Reports</h3>
+            <p>Generate performance reports</p>
+        </div>
+    </div>
+
+    <div class="dashboard-cards">
+        <div class="card">
+            <div class="card-header">
+                <h3>{{ student_count }}</h3>
+                <div class="card-icon students">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+            </div>
+            <p>📈 Total Students</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3>{{ teacher_count }}</h3>
+                <div class="card-icon teachers">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+            </div>
+            <p>📊 Total Teachers</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3>{{ class_count }}</h3>
+                <div class="card-icon classes">
+                    <i class="fas fa-school"></i>
+                </div>
+            </div>
+            <p>🏫 Total Classes</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3>{{ subject_count }}</h3>
+                <div class="card-icon subjects">
+                    <i class="fas fa-book"></i>
+                </div>
+            </div>
+            <p>📚 Total Subjects</p>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <div class="chart-title">
+            <i class="fas fa-chart-line" style="margin-right: 10px;"></i>
+            Student Performance Overview
+        </div>
+        <div class="chart">
+            <div style="text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 20px;">📈</div>
+                <p>Performance chart would be displayed here</p>
+                <p style="color: var(--gray); font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i>
+                    Interactive charts showing student performance across subjects
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <div class="chart-title">
+            <i class="fas fa-history" style="margin-right: 10px;"></i>
+            Recent Activities
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>📅 Date</th>
+                        <th>📋 Activity</th>
+                        <th>👤 User</th>
+                        <th>🔍 Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2023-10-15</td>
+                        <td>✅ Added new student: John Doe</td>
+                        <td>👨‍💼 Admin</td>
+                        <td><span class="status-active">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>2023-10-14</td>
+                        <td>✏️ Updated marks for Mathematics</td>
+                        <td>👩‍🏫 Teacher Jane</td>
+                        <td><span class="status-active">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>2023-10-13</td>
+                        <td>🏫 Created new class: Form 4 East</td>
+                        <td>👨‍💼 Admin</td>
+                        <td><span class="status-active">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>2023-10-12</td>
+                        <td>📧 Sent reports to parents</td>
+                        <td>🤖 System</td>
+                        <td><span class="status-active">Completed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

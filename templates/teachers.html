@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-view active">
+    <div class="form-container">
+        <h2>
+            <i class="fas fa-user-plus" style="margin-right: 10px;"></i>
+            Add New Teacher
+        </h2>
+        <form id="add-teacher-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="teacher_id">
+                        <i class="fas fa-id-card"></i>
+                        Teacher ID
+                    </label>
+                    <input type="text" id="teacher_id" name="teacher_id" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="name">
+                        <i class="fas fa-user"></i>
+                        Full Name
+                    </label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">
+                        <i class="fas fa-book"></i>
+                        Subject
+                    </label>
+                    <select id="subject" name="subject" class="form-control" required>
+                        <option value="">Select Subject</option>
+                        <option value="Mathematics">🧮 Mathematics</option>
+                        <option value="English">🔤 English</option>
+                        <option value="Kiswahili">🌍 Kiswahili</option>
+                        <option value="Science">🔬 Science</option>
+                        <option value="History">📜 History</option>
+                        <option value="Geography">🗺️ Geography</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i>
+                        Email
+                    </label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save" style="margin-right: 8px;"></i>
+                Add Teacher
+            </button>
+        </form>
+    </div>
+
+    <div class="table-container">
+        <h2>
+            <i class="fas fa-list" style="margin-right: 10px;"></i>
+            Teacher List
+        </h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>🆔 Teacher ID</th>
+                    <th>👤 Name</th>
+                    <th>📚 Subject</th>
+                    <th>📧 Email</th>
+                    <th>⚡ Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher in teachers %}
+                <tr>
+                    <td>
+                        <i class="fas fa-id-badge" style="margin-right: 5px; color: var(--primary);"></i>
+                        {{ teacher.teacher_id }}
+                    </td>
+                    <td>
+                        <i class="fas fa-user" style="margin-right: 5px; color: var(--gray);"></i>
+                        {{ teacher.name }}
+                    </td>
+                    <td>
+                        <i class="fas fa-book" style="margin-right: 5px; color: var(--warning);"></i>
+                        {{ teacher.subject }}
+                    </td>
+                    <td>
+                        <i class="fas fa-envelope" style="margin-right: 5px; color: var(--secondary);"></i>
+                        {{ teacher.email }}
+                    </td>
+                    <td class="action-buttons">
+                        <button class="btn btn-primary btn-sm">
+                            <i class="fas fa-edit" style="margin-right: 5px;"></i>
+                            Edit
+                        </button>
+                        <button class="btn btn-danger btn-sm delete-teacher-btn" data-teacher-id="{{ teacher.teacher_id }}">
+                            <i class="fas fa-trash" style="margin-right: 5px;"></i>
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
